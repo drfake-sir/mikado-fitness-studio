@@ -336,16 +336,21 @@ main > section{position:relative;isolation:isolate}
 .fc-2 .fc-num{font-size:30px}
 
 /* ---------- trust strip ---------- */
-.trust{background:var(--surface);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+.trust{
+  position:relative;z-index:2;background:var(--surface);
+  border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);
+  box-shadow:0 -18px 40px -34px rgba(0,0,0,.45);
+}
 .trust-grid{display:grid;grid-template-columns:1fr 1fr}
 .trust-item{display:flex;align-items:flex-start;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);min-width:0}
 .trust-item:nth-child(odd){padding-right:12px}
 .trust-item:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
 .trust-item:nth-last-child(-n+2){border-bottom:0}
+.trust-item>div{min-width:0}
 .trust-icon{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--brand-ink);margin-top:2px}
 .trust-icon svg{width:14px;height:14px}
-.trust-item b{display:block;font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
-.trust-item span{display:block;margin-top:2px;font-family:var(--font-mono);font-size:8.5px;line-height:1.45;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.trust-item b{display:block;font-size:12.5px;font-weight:600;line-height:1.35;letter-spacing:-.005em;overflow-wrap:break-word}
+.trust-item span{display:block;margin-top:2px;font-family:var(--font-mono);font-size:8.5px;line-height:1.45;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);overflow-wrap:break-word}
 
 /* ---------- marquee ---------- */
 .marquee-wrap{overflow:hidden;padding:18px 0 12px;background:var(--bg)}
@@ -720,10 +725,6 @@ a.contact-row:hover{border-color:var(--brand-ink);transform:translateY(-3px);bac
   .ba-grid{grid-template-columns:1fr 1fr}
   .ba:first-child{grid-column:span 2}
   .ba:first-child .ba-media{aspect-ratio:16/8}
-  .trust-grid{grid-template-columns:repeat(4,1fr)}
-  .trust-item{padding:18px 14px!important;border-bottom:0!important;border-left:1px solid var(--line)}
-  .trust-item:first-child{border-left:0;padding-left:0!important}
-  .trust-item:last-child{padding-right:0!important}
   .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
 }
 @media (min-width:780px){
@@ -748,6 +749,10 @@ a.contact-row:hover{border-color:var(--brand-ink);transform:translateY(-3px);bac
 }
 @media (min-width:900px){
   body{padding-bottom:0}
+  .trust-grid{grid-template-columns:repeat(4,1fr)}
+  .trust-item{padding:18px 14px!important;border-bottom:0!important;border-left:1px solid var(--line)}
+  .trust-item:first-child{border-left:0;padding-left:0!important}
+  .trust-item:last-child{padding-right:0!important}
   .nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,30px);font-size:12.5px;font-weight:500;color:var(--muted)}
   .nav a{position:relative;padding:6px 0;transition:color .25s}
   .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brand-bright);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
@@ -1129,9 +1134,9 @@ h3{font-size:clamp(1.12rem,1.9vw,1.38rem);line-height:1.2;letter-spacing:-.01em}
 .ba-figure{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);height:74%;width:auto;color:rgba(246,242,234,.26)}
 .ba-layer--after .ba-figure{color:rgba(8,8,10,.68)}
 .ba-figure *{fill:currentColor}
-.ba-tag{position:absolute;top:14px;z-index:3;font-family:var(--font-body);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:2px;padding:4px 7px}
-.ba-tag--before{left:14px;color:rgba(246,242,234,.8)}
-.ba-tag--after{right:14px;color:rgba(8,8,10,.78)}
+.ba-tag{position:absolute;top:14px;z-index:3;font-family:var(--font-body);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(246,242,234,.55);border-radius:2px;padding:4px 7px;color:#f6f2ea;background:rgba(8,8,10,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ba-tag--before{left:14px}
+.ba-tag--after{right:14px}
 .ba-drag{
   position:absolute;left:var(--ba-pos,50%);top:0;bottom:0;z-index:5;width:2px;background:var(--paper);
   transform:translateX(-50%);box-shadow:0 0 20px rgba(0,0,0,.4);pointer-events:none;
@@ -1824,11 +1829,11 @@ img.is-broken{opacity:0}
 
 /* ---------- before / after ---------- */
 .ba-layer{overflow:hidden}
-.ba-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.ba-layer--before .ba-photo{filter:grayscale(1) brightness(.5) contrast(1.15)}
-.ba-layer--after .ba-photo{filter:saturate(1.04) brightness(.92) contrast(1.03)}
+.ba-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.ba-layer--before .ba-photo{filter:grayscale(.85) brightness(.72) contrast(1.02)}
+.ba-layer--after .ba-photo{filter:saturate(1.08) brightness(1.08) contrast(1.02)}
 .ba-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,8,10,.28),transparent 30%,transparent 66%,rgba(8,8,10,.55))}
+  background:linear-gradient(180deg,rgba(8,8,10,.28),transparent 30%,transparent 66%,rgba(8,8,10,.4))}
 .ba-tag,.ba-caption,.ba-drag,.ba-range{z-index:3}
 
 /* ---------- map ---------- */
@@ -2939,9 +2944,10 @@ main > section:not(.hero)::before{
      [21] INSTAGRAM 04 ............. .insta-photo ........... Pexels #35341603
      [22] INSTAGRAM 05 ............. .insta-photo ........... Pexels #40431504
      [23] INSTAGRAM 06 ............. .insta-photo ........... Pexels #38506827
-     [24] BEFORE / AFTER .......... .ba-photo (treated twice)  Pexels #7671466
-          SAMPLE ONLY: one stock photo graded two ways, not a member result.
-          Swap in real, consented client pairs and update the caption.
+     [24] BEFORE / AFTER .......... assets/ba-before.jpg + ba-after.jpg
+          SAMPLE ONLY: edited demo pair from Pexels #7671466 (body simulated,
+          not a member result). Swap in real, consented client pairs and update
+          the caption before publishing.
      [25] MAP ...................... OpenStreetMap embed (no key). To use a
           studio map image instead, replace the iframe with <img> in .map-card.
      REVIEW AVATARS: intentionally initials on a gradient — no stock faces.
@@ -3146,25 +3152,25 @@ main > section:not(.hero)::before{
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="trust" aria-label="Studio essentials">
-      <div class="shell trust-grid">
-        <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <div><b>Valasaravakkam</b><span>Indira Nagar, Chennai</span></div>
-        </div>
-        <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><b>Open 7 days</b><span>Morning &amp; evening</span></div>
-        </div>
-        <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div><b>Beginner-friendly</b><span>Guided first sessions</span></div>
-        </div>
-        <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M7 8l-3 6a3 3 0 0 0 6 0L7 8ZM17 8l-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg></span>
-          <div><b>Free trial</b><span>No commitment</span></div>
-        </div>
+  <section class="trust" aria-label="Studio essentials">
+    <div class="shell trust-grid">
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div><b>Valasaravakkam</b><span>Indira Nagar, Chennai</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><b>Open 7 days</b><span>Morning &amp; evening</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><b>Beginner-friendly</b><span>Guided first sessions</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M7 8l-3 6a3 3 0 0 0 6 0L7 8ZM17 8l-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg></span>
+        <div><b>Free trial</b><span>No commitment</span></div>
       </div>
     </div>
   </section>
@@ -3750,30 +3756,30 @@ main > section:not(.hero)::before{
           <span class="eyebrow">The work <span class="jp" aria-hidden="true">果</span></span>
           <h2 id="transform-title">Progress you can <span class="accent">see.</span></h2>
         </div>
-        <p>Drag the handle. Sample stock photography, graded two ways — real member photos go here only with consent.</p>
+        <p>Drag the handle. Sample stock imagery, edited to show a body-composition change — real member photos go here only with consent.</p>
       </div>
 
       <div class="ba-stage" id="ba-stage" style="--ba-pos:52%" data-reveal>
         <div class="ba-layer ba-layer--before">
-          <img class="ba-photo" src="https://images.pexels.com/photos/7671466/pexels-photo-7671466.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1100" alt="" width="900" height="1100" loading="lazy" decoding="async" onerror="this.classList.add('is-broken')" aria-hidden="true">
+          <img class="ba-photo" src="assets/ba-before.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" onerror="this.classList.add('is-broken')" aria-hidden="true">
         </div>
         <div class="ba-layer ba-layer--after">
-          <img class="ba-photo" src="https://images.pexels.com/photos/7671466/pexels-photo-7671466.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1100" alt="Sample stock photo used for the before-and-after slider demonstration" width="900" height="1100" loading="lazy" decoding="async" onerror="this.classList.add('is-broken')">
+          <img class="ba-photo" src="assets/ba-after.jpg" alt="Sample stock photo demonstrating a simulated body-composition change for the before-and-after slider" width="1200" height="675" loading="lazy" decoding="async" onerror="this.classList.add('is-broken')">
         </div>
         <span class="ba-tag ba-tag--before">Before</span>
         <span class="ba-tag ba-tag--after">After</span>
         <span class="ba-drag" aria-hidden="true"></span>
-        <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="52" step="1" aria-label="Drag to compare before and after. Sample stock photography.">
-        <div class="ba-caption"><span>Drag to compare</span><span>Sample · replace with real client photos</span></div>
+        <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="52" step="1" aria-label="Drag to compare a simulated before and after. Sample stock photography.">
+        <div class="ba-caption"><span>Drag to compare</span><span>Sample · edited demo</span></div>
       </div>
 
       <div class="ba-foot" data-reveal>
         <dl class="ba-metrics">
           <div><dt>Program</dt><dd>Fat loss (sample)</dd></div>
-          <div><dt>Duration</dt><dd>— weeks</dd></div>
-          <div><dt>Change</dt><dd>— kg</dd></div>
+          <div><dt>Duration</dt><dd>12 weeks · demo</dd></div>
+          <div><dt>Change</dt><dd>8 kg · demo</dd></div>
         </dl>
-        <p class="disclaimer">Sample only — this is one stock photo graded two ways, not a member result. Replace with consented client photography and verified measurements before publishing.</p>
+        <p class="disclaimer">Sample only — the demo image is edited to simulate a before/after and is not a member result. Replace with consented client photography and verified measurements before publishing.</p>
       </div>
     </div>
   </section>

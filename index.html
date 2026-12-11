@@ -1505,6 +1505,16 @@ h3{font-size:clamp(1.12rem,1.9vw,1.38rem);line-height:1.2;letter-spacing:-.01em}
   .contact-row address{font-size:13px}
   .footer-grid{gap:24px}
 }
+@media (max-width:399px){
+  .header-inner{gap:6px}
+  .brand{gap:7px}
+  .brand-mark{width:34px;height:34px;font-size:16px}
+  .brand-name{font-size:16px;letter-spacing:.1em}
+  .header-tools{gap:5px}
+  .icon-btn{width:34px;height:34px}
+  .header-cta{padding:7px 10px;font-size:10px}
+  .mobile-menu summary{padding:0 9px;gap:5px;font-size:9.5px}
+}
 @media (max-width:359px){
   .menu-label{display:none}
   .mobile-menu summary{padding:0;width:36px;justify-content:center}
@@ -2219,7 +2229,12 @@ body:has(dialog[open]) .trial-pill{opacity:0;pointer-events:none}
   .js .tt tbody{padding:8px}
   .js .tt tr{display:none}
   .js .tt tr.is-day-active{display:block;border-color:var(--brand)}
-  .tt-days{margin-bottom:14px}
+  .tt-days{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
+    overflow:visible;padding:0;margin-bottom:14px;
+  }
+  .tt-day{justify-content:center;padding:10px 6px;font-size:9.5px;letter-spacing:.04em;gap:5px}
+  .tt-day--today{margin-left:0}
 }
 .tt td.is-bookable{cursor:pointer;transition:background .25s}
 .tt td.is-bookable:hover,.tt td.is-bookable:focus-visible{background:var(--tint);outline:none}
@@ -2904,6 +2919,25 @@ main > section:not(.hero)::before{
   .art-rays{inset:-12%}
   .hero-waves{height:36%}
   .section-head h2::after,.reviews-head h2::after,.figures-head h2::after{bottom:-11px;width:min(140px,52%)}
+}
+
+/* ---------- mobile hero polish ---------- */
+@media (max-width:639px){
+  .hero{padding-top:18px}
+  .hero-inner{gap:24px;padding-bottom:42px}
+  .hero-copy{padding-top:0}
+  .hero h1{max-width:13ch;margin:11px 0 13px;font-size:clamp(2.3rem,11vw,3rem);letter-spacing:-.04em}
+  .hero h1 .line-accent{margin-top:.16em;font-size:.6em}
+  .hero-lede{font-size:15px;line-height:1.55;margin-bottom:17px}
+  .hero-cta{gap:9px;margin-bottom:13px}
+  .hero-cta .btn{flex:1 1 0;min-width:0;padding:12px 10px;font-size:12.5px;white-space:nowrap}
+  .hero-cta .btn svg{width:14px;height:14px}
+  .hero-note{font-size:9px;gap:8px;letter-spacing:.06em}
+  .hero-art{width:min(100%,320px)}
+}
+@media (max-width:379px){
+  .hero-cta{gap:7px}
+  .hero-cta .btn{padding:11px 8px;font-size:11.5px;gap:7px}
 }
 @media (prefers-reduced-motion:reduce){
   .art-rays,.hero-waves,.hanko,.hero-art:hover .hanko{animation:none}
